@@ -1,5 +1,9 @@
 # Changelog
 
+## Licensing update — 2026-12-15
+- Owner approves MIT for software and CC BY 4.0 for original public creative content; add license notices, contribution terms and generated PDF attribution.
+- No trademark permission, third-party rights or private Dinner Edition material granted. Privacy, dependency/font rights and release reviews remain open.
+
 ## 0.3.0-alpha — proposed
 - Add Christmas Deco print theme, reusable vector emblem, explicit document classifications and dedicated accusation page.
 - Add monochrome profile, A4/A5 design specimens and CI preview artifacts.

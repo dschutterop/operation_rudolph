@@ -32,7 +32,7 @@ Body 12.5 pt Georgia / DejaVu Serif, 1.42 line height; display 24–34 pt bold s
 The shared accusation section starts on a new page and has labeled fields. It is not a separate ZIP entry, preserving pack compatibility. All production docs use the same local template and theme; cover and location are design specimens, not scenario canon or automatically generated scenario materials yet.
 
 ## Asset system
-`assets/brand/rudolph.svg` is a newly authored geometric vector with symmetrical antlers, a small burgundy nose and gold star. Shared header and diamond rule give a consistent visual vocabulary. No third-party artwork, textures or fonts are embedded. The license decision remains with the owner. More elaborate stationery, wax seals, invitations, menus and location-card authoring are follow-up items, not shipped as complete components.
+`assets/brand/rudolph.svg` is a newly authored geometric vector with symmetrical antlers, a small burgundy nose and gold star. Shared header and diamond rule give a consistent visual vocabulary. No third-party artwork, textures or fonts are embedded. Original creative content is CC BY 4.0; template code is MIT. Trademark rights and third-party font rights are not granted. More elaborate stationery, wax seals, invitations, menus and location-card authoring are follow-up items, not shipped as complete components.
 
 ## Build
 ```sh
