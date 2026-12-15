@@ -114,3 +114,25 @@ def test_augmentation_reference_migration(tmp_path):
     for e in data['evidence']:
         e['possible_culprits'] = [r for r in e['possible_culprits'] if r != 'R-03']
     assert validate(data, variant) == {'R-02'}
+
+
+@pytest.mark.parametrize('profile', ['color', 'mono'])
+def test_print_profiles_and_a5(tmp_path, profile):
+    from scripts.rudolph import render_document, design_preview
+    out = design_preview(tmp_path/profile, profile)
+    assert {p.stem for p in out.glob('*.pdf')} == {'cover','dossier','evidence','gm','form','location'}
+    assert all(p.read_bytes().startswith(b'%PDF') for p in out.glob('*.pdf'))
+    for kind, width_mm, height_mm in [('shared',210,297),('location',210,148)]:
+        doc = render_document(tmp_path/f'{kind}-{profile}.pdf', title='Specimen', heading='Sample',
+                              classification='Sample only', paragraphs=['Legibility test'], kind=kind, profile=profile)
+        assert len(doc.pages) == 1
+        assert doc.pages[0].width == pytest.approx(width_mm * 96/25.4, abs=.2)
+        assert doc.pages[0].height == pytest.approx(height_mm * 96/25.4, abs=.2)
+
+def test_mono_release_preserves_pack_boundary(tmp_path):
+    out = release('last-telegram', tmp_path/'mono', profile='mono')
+    with zipfile.ZipFile(out/'last-telegram-shared.zip') as z:
+        assert z.namelist() == ['player.pdf']
+    with zipfile.ZipFile(out/'last-telegram-gm.zip') as z:
+        assert len(z.namelist()) == 11
+        assert 'solution.pdf' in z.namelist() and 'guide.pdf' in z.namelist()

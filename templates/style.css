@@ -1,11 +1,50 @@
-@page {size:A4; margin:19mm; @bottom-right {content:counter(page);font:10pt serif;}}
-body {font:13pt/1.5 Georgia, 'DejaVu Serif', serif;color:#202522;}
-header {border-top:3pt double #46594d;border-bottom:1pt solid #46594d;padding:8pt 0 10pt;margin-bottom:24pt;}
-.eyebrow {font:9pt sans-serif;letter-spacing:1.6pt;}
-.classification {font:bold 11pt sans-serif;margin-top:8pt;}
-.title {font:12pt sans-serif;letter-spacing:1pt;text-transform:uppercase;}
-h1 {font-size:30pt;line-height:1.1;margin:7pt 0 24pt;color:#344b3d;}
-h2 {font-size:17pt;margin-top:25pt;border-bottom:1pt solid #aaa;}
-p {white-space:pre-line;orphans:3;widows:3;}
-.lines {height:95pt;border-bottom:1pt solid #888;background:repeating-linear-gradient(white 0,white 22pt,#aaa 23pt,white 24pt);}
-footer {margin-top:32pt;font:9pt sans-serif;letter-spacing:1pt;border-top:1pt solid #aaa;padding-top:8pt;}
+/* Shared print geometry. Theme tokens are defined in themes/christmas-deco.css. */
+@page {size:A4; margin:17mm 19mm 18mm;
+  @bottom-left {content:"OPERATION RUDOLPH  /  COMMUNITY EDITION";font:8pt sans-serif;color:#333;}
+  @bottom-right {content:counter(page) " / " counter(pages);font:10pt serif;color:#333;}
+}
+@page location {size:A5 landscape; margin:12mm; @bottom-left {content:none;} @bottom-right {content:none;}}
+* {box-sizing:border-box;}
+body {margin:0;color:var(--ink);font:12.5pt/1.42 Georgia,"DejaVu Serif",serif;}
+header {border-top:3pt double var(--pine);border-bottom:.8pt solid var(--gold);padding:7pt 0 9pt;margin-bottom:14pt;}
+.brand {display:table;width:100%;}
+.mark,.brand-copy {display:table-cell;vertical-align:middle;}
+.mark {width:48pt;padding-right:9pt;}
+.mark svg {width:43pt;height:36pt;display:block;}
+.eyebrow {font: bold 9pt/1.3 "DejaVu Sans",sans-serif;letter-spacing:1.6pt;text-transform:uppercase;color:var(--pine);}
+.edition {font:8pt "DejaVu Sans",sans-serif;letter-spacing:.8pt;margin-top:3pt;}
+.classification {display:block;margin-top:8pt;padding:5pt 8pt;border-left:3pt solid var(--pine);background:var(--pale);font:bold 10pt/1.35 "DejaVu Sans",sans-serif;}
+.doc-id {font:9pt "DejaVu Sans",sans-serif;letter-spacing:.8pt;margin-top:5pt;}
+.title {font:bold 11pt/1.4 "DejaVu Sans",sans-serif;letter-spacing:1.4pt;text-transform:uppercase;color:var(--pine);}
+h1 {font: bold 27pt/1.1 Georgia,"DejaVu Serif",serif;color:var(--pine);margin:7pt 0 12pt;break-after:avoid;}
+h2 {font:bold 14pt/1.25 Georgia,"DejaVu Serif",serif;color:var(--pine);margin:13pt 0 6pt;border-bottom:.7pt solid var(--gold);padding-bottom:4pt;break-after:avoid;}
+p {white-space:pre-line;orphans:3;widows:3;margin:0 0 9pt;overflow-wrap:break-word;}
+.deco-rule {display:table;width:100%;margin:0 0 14pt;}
+.deco-rule span {display:table-cell;vertical-align:middle;}
+.deco-rule .line {width:47%;border-top:.8pt solid var(--gold);}
+.deco-rule .diamond {text-align:center;color:var(--burgundy);font-size:10pt;padding:0 5pt;}
+.dossier .classification,.gm .classification {border-left-color:var(--burgundy);color:var(--burgundy);}
+.evidence .classification {border:1pt solid var(--pine);border-left:4pt solid var(--pine);background:white;}
+.evidence h1 {font-size:24pt;}
+.gm h1 {font-size:24pt;color:var(--burgundy);}
+.gm {font-size:12pt;}
+.form-page {break-before:page;}
+.form-page h2 {margin-top:0;font-size:23pt;}
+.form-field {margin:0 0 13pt;break-inside:avoid;}
+.form-field p {font-weight:bold;margin:0 0 4pt;}
+.lines {height:28pt;border-bottom:.8pt solid var(--ink);}
+.long-lines {height:92pt;background:repeating-linear-gradient(white 0,white 22pt,var(--rule) 22pt,var(--rule) 23pt,white 23pt,white 24pt);}
+.cover-panel {border:3pt double var(--gold);padding:20mm 10mm;text-align:center;break-inside:avoid;}
+.cover-panel h1 {font-size:34pt;color:var(--pine);}
+.cover-panel .deco-rule {margin:18pt 0;}
+.cover-panel p {font-size:16pt;}
+.location {page:location;text-align:center;}
+.location header {margin-bottom:10pt;}
+.location .mark {width:42pt;}
+.location h1 {font-size:36pt;margin:12pt 0;}
+.location .cover-panel {padding:8mm 6mm;}
+.location .cover-panel p {font-size:18pt;}
+.location .classification {background:white;border:0;text-align:center;}
+.mono .mark svg {filter:none;}
+.mono .mark svg [stroke] {stroke:#222;}
+.mono .mark svg [fill]:not([fill="none"]) {fill:#222;}

@@ -32,3 +32,7 @@ No license has been granted by this draft. See [LICENSE.md](LICENSE.md) before r
 - `last-telegram`: Dutch, six players, 90-minute fictional Christmas mystery; host guide and three staged clues. Development preview; human playtest pending. Build with `make release SCENARIO=last-telegram`.
 
 For AI-driven variants see [AI augmentation contract](ai/AUGMENTATION.md).
+
+## Christmas Deco print system
+
+Use `make release SCENARIO=last-telegram PROFILE=color` or `PROFILE=mono`. The latter builds in a separate directory. For spoiler-free A4/A5 specimens, run `make design-preview PROFILE=color` (or mono). See [visual design system](docs/VISUAL_DESIGN_SYSTEM.md) and [printing guide](docs/PRINT_GUIDE.md). Physical proof is still required.

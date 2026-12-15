@@ -1,8 +1,21 @@
-<!doctype html><html lang="{{ lang }}"><head><meta charset="utf-8"><title>{{ title }} — {{ heading }}</title><style>{{ css|safe }}</style></head><body>
-<header><div class="eyebrow">OPERATION RUDOLPH / COMMUNITY EDITION</div><div class="classification">{{ classification }}</div></header>
+<!doctype html>
+<html lang="{{ lang }}"><head><meta charset="utf-8"><title>{{ title }} — {{ heading }}</title><style>{{ css|safe }}</style></head>
+<body class="{{ kind }} {{ profile }}">
+<header>
+  <div class="brand"><div class="mark">{{ emblem|safe }}</div><div class="brand-copy"><div class="eyebrow">Operation Rudolph</div><div class="edition">Community Edition · Christmas Deco</div></div></div>
+  <div class="classification">{{ classification }}</div>
+  {% if doc_id %}<div class="doc-id">{{ doc_id }}</div>{% endif %}
+</header>
+{% if kind in ('cover','location') %}<div class="cover-panel">{% endif %}
 <div class="title">{{ title }}</div><h1>{{ heading }}</h1>
-{% for paragraph in paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+<div class="deco-rule" aria-hidden="true"><span class="line"></span><span class="diamond">◆</span><span class="line"></span></div>
+{% for paragraph in paragraphs %}{% if paragraph %}<p>{{ paragraph }}</p>{% endif %}{% endfor %}
+{% if kind in ('cover','location') %}</div>{% endif %}
 {% if roster %}<h2>{{ roster_title }}</h2><p>{{ roster|join(' · ') }}</p>{% endif %}
-{% if accusation %}<h2>{{ accusation_title }}</h2><p>{{ accusation_text }}</p><div class="lines"></div>{% endif %}
-<footer>COMMUNITY EDITION · DEVELOPMENT PREVIEW</footer>
+{% if accusation %}
+<section class="form-page">
+  <div class="title">{{ title }}</div><h2>{{ accusation_title }}</h2><p>{{ accusation_text }}</p>
+  {% for label in form_labels %}<div class="form-field"><p>{{ label }}</p><div class="{{ 'long-lines' if loop.index == 3 else 'lines' }}"></div></div>{% endfor %}
+</section>
+{% endif %}
 </body></html>

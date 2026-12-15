@@ -36,3 +36,12 @@ jobs:
             slug="$(basename "$(dirname "$file")")"
             make validate build release SCENARIO="$slug"
           done
+      - name: Render both print profile previews
+        run: |
+          make design-preview PROFILE=color
+          make design-preview PROFILE=mono
+      - uses: actions/upload-artifact@v4
+        with:
+          name: christmas-deco-design-preview
+          path: dist/design-preview/
+          if-no-files-found: error

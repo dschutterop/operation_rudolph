@@ -1,0 +1,10 @@
+:root {
+  --pine:#1e342d; --burgundy:#6a1f2b; --gold:#b08d57;
+  --ivory:#f3ebdd; --ink:#2b241f; --pale:#f3ebdd; --rule:#a69f95;
+}
+body.mono {
+  --pine:#202020; --burgundy:#202020; --gold:#555555;
+  --ivory:#ffffff; --ink:#202020; --pale:#ffffff; --rule:#777777;
+}
+/* Pale surfaces are small; normal text is always dark on white.
+   Antique gold is decorative, never the only carrier of information. */
