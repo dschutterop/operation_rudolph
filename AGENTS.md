@@ -7,3 +7,4 @@
 5. Run validate, test, build and release. Report commands and actual outcomes. Inspect printed output and manually simulate the knowledge timeline; a passing schema does not prove a fair mystery. Do not claim human playtesting or physical print checks without doing them.
 6. Record changes in CHANGELOG. New mechanics need tests. Preserve offline play; don't introduce mandatory AI, network, QR or app dependencies.
 7. Release only after human editorial, rights and privacy review. Keep the private reference unchanged. Do not push or publish without explicit authorization.
+8. Follow LICENSE.md and NOTICE.md: MIT for software, CC BY 4.0 for original public creative material. Preserve attribution and license notices, indicate adaptations, and do not import third-party or private material without verified permission. Do not change licensing scope without owner approval.

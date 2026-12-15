@@ -18,3 +18,5 @@ Print A4 at actual size / 100%, single-sided unless the host explicitly verifies
 - Enough writing space on the accusation sheet.
 - No private documents mixed into the shared pack.
 - Physical proof and human review recorded before release.
+
+Keep the CC BY 4.0 attribution and license URL when sharing or adapting printed game documents. Identify your changes and retain third-party notices where applicable. See ../LICENSE.md.
