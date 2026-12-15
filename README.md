@@ -25,3 +25,14 @@ On systems without make use `python scripts/rudolph.py validate`, `python -m pyt
 Default scenario: `winter-reception`. Set `SCENARIO=other-slug` for make or pass `--scenario other-slug` to the script. Build artifacts live under `dist/`; they are not source-of-truth. The shared player PDF is spoiler-limited; individual dossiers and staged evidence are distributed only by the GM. A public source repository is inherently readable: player secrecy is procedural, not access control.
 
 No license has been granted by this draft. See [LICENSE.md](LICENSE.md) before redistribution. Public visibility is not an open-source license.
+
+## Reference scenarios
+
+- `winter-reception`: English, four players, 25-minute demonstration.
+- `last-telegram`: Dutch, six players, 90-minute fictional Christmas mystery; host guide and three staged clues. Development preview; human playtest pending. Build with `make release SCENARIO=last-telegram`.
+
+For AI-driven variants see [AI augmentation contract](ai/AUGMENTATION.md).
+
+## Christmas Deco print system
+
+Use `make release SCENARIO=last-telegram PROFILE=color` or `PROFILE=mono`. The latter builds in a separate directory. For spoiler-free A4/A5 specimens, run `make design-preview PROFILE=color` (or mono). See [visual design system](docs/VISUAL_DESIGN_SYSTEM.md) and [printing guide](docs/PRINT_GUIDE.md). Physical proof is still required.

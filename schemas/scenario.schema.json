@@ -153,6 +153,10 @@
           "minLength": 1
         }
       }
+    },
+    "gm_guide": {
+      "type": "string",
+      "minLength": 1
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema"

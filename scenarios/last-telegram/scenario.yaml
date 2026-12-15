@@ -1,0 +1,41 @@
+slug: last-telegram
+title: Het laatste telegram
+language: nl
+version: 0.1.0
+minutes: 90
+opening: opening.md
+gm_guide: gm.md
+roles:
+  - {id: R-01, name: Anna de Wit, dossier: roles/anna.md}
+  - {id: R-02, name: Bernard Vos, dossier: roles/bernard.md}
+  - {id: R-03, name: Clara van Dijk, dossier: roles/clara.md}
+  - {id: R-04, name: Dirk Meijer, dossier: roles/dirk.md}
+  - {id: R-05, name: Eva Smit, dossier: roles/eva.md}
+  - {id: R-06, name: Felix Bakker, dossier: roles/felix.md}
+rounds:
+  - {id: ROUND-01, title: Het bezoekregister, evidence: [E-01]}
+  - {id: ROUND-02, title: De muzikale onderbreking, evidence: [E-02]}
+  - {id: ROUND-03, title: De verzegelde uitnodigingen, evidence: [E-03]}
+evidence:
+  - id: E-01
+    title: Gecontroleerd bezoekregister
+    file: evidence/register.md
+    possible_culprits: [R-01, R-02, R-03, R-04]
+  - id: E-02
+    title: Verklaring van het salonpersoneel
+    file: evidence/salon.md
+    possible_culprits: [R-02, R-03, R-05, R-06]
+  - id: E-03
+    title: Register van ontvangen uitnodigingen
+    file: evidence/invitations.md
+    possible_culprits: [R-01, R-02, R-04, R-05]
+solution:
+  culprit: R-02
+  explanation: >-
+    Bernard Vos is de enige gast die aan alle drie vaststaande voorwaarden voldoet.
+    Het bezoekregister sluit Eva en Felix uit. De salonverklaring sluit Anna en Dirk uit.
+    Van de resterende Bernard en Clara had alleen Bernard een persoonlijke uitnodiging
+    aangenomen. Bernard wilde voorkomen dat de directeur zijn vervalste financiële verslag
+    openbaar maakte. De confrontatie liep fataal af. Het motief ondersteunt de reconstructie,
+    maar de drie onafhankelijke bewijsstukken zijn beslissend. De precieze fysieke toedracht
+    valt buiten de opdracht.

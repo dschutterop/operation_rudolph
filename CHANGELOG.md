@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0-alpha — proposed
+- Add Christmas Deco print theme, reusable vector emblem, explicit document classifications and dedicated accusation page.
+- Add monochrome profile, A4/A5 design specimens and CI preview artifacts.
+- Document visual tokens and printing; actual private artwork not imported. Physical proof and owner review pending.
+
+## 0.2.0-alpha — proposed
+- Add independent Dutch six-player 90-minute Christmas mystery and optional GM guide rendering.
+- Add AI augmentation contract, clue progression and structural role migration tests.
+- Human playtest and print proof remain outstanding; no license grant or private canon changes.
+
 ## 0.1.1-alpha — proposed
 - Restore CI on main and pull requests with read-only permissions.
 - Add issue and PR templates and a prioritized hardening backlog.

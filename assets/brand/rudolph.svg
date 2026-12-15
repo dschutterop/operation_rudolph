@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" role="img" aria-label="Geometric reindeer emblem">
+  <g fill="none" stroke="#1e342d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47 45 39 35 33 17 20 9 M33 17 19 23 10 16 M39 35 24 34 15 27 M39 35 43 23 39 10 M73 45 81 35 87 17 100 9 M87 17 101 23 110 16 M81 35 96 34 105 27 M81 35 77 23 81 10"/>
+    <path d="M46 47 27 43 39 57 47 59 51 77 60 89 69 77 73 59 81 57 93 43 74 47 66 40 54 40Z"/>
+    <path d="M54 63 50 61 M66 63 70 61 M55 76 60 80 65 76"/>
+  </g>
+  <path fill="#6a1f2b" d="M55 73 60 70 65 73 60 77Z"/>
+  <path fill="#b08d57" d="M60 4 63 12 71 15 63 18 60 26 57 18 49 15 57 12Z"/>
+  <path fill="none" stroke="#b08d57" stroke-width="1.5" d="M19 63 12 70 19 77 M101 63 108 70 101 77 M31 82 44 95H76L89 82"/>
+</svg>
