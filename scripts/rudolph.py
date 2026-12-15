@@ -50,6 +50,8 @@ def validate(data, base):
     if set(assigned) != evidence or len(assigned) != len(evidence):
         raise ValueError('Evidence must appear exactly once across rounds')
     files = [data['opening']] + [r['dossier'] for r in data['roles']] + [e['file'] for e in data['evidence']]
+    if 'gm_guide' in data:
+        files.append(data['gm_guide'])
     if len({(base / f).resolve() for f in files}) != len(files):
         raise ValueError('Source file reused across visibility boundaries')
     for f in files:
@@ -97,6 +99,9 @@ def build(slug, out=None):
     names = {r['id']:r['name'] for r in data['roles']}
     timeline = [f"{r['title']}: {', '.join(r['evidence'])}" for r in data['rounds']]
     render(out/'gm/solution.pdf', labels[2], labels[2], [f"{data['minutes']} min · {len(roster)} players + GM", *timeline, data['solution']['explanation'], f"{data['solution']['culprit']}: {names[data['solution']['culprit']]}"])
+    if 'gm_guide' in data:
+        guide_title = {'en': 'Game master guide', 'nl': 'Draaiboek spelleider'}[lang]
+        render(out/'gm/guide.pdf', guide_title, labels[2], [read_text(base, data['gm_guide'])])
     return out
 
 

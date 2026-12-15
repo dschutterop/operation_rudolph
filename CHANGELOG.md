@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-alpha — proposed
+- Add independent Dutch six-player 90-minute Christmas mystery and optional GM guide rendering.
+- Add AI augmentation contract, clue progression and structural role migration tests.
+- Human playtest and print proof remain outstanding; no license grant or private canon changes.
+
 ## 0.1.1-alpha — proposed
 - Restore CI on main and pull requests with read-only permissions.
 - Add issue and PR templates and a prioritized hardening backlog.

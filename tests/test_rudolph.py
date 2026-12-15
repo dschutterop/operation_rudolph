@@ -53,3 +53,64 @@ def test_missing_narrative(scenario):
     data['opening'] = 'nonexistent-opening.md'
     with pytest.raises(ValueError, match='Invalid Markdown reference'):
         validate(data, base)
+
+
+def test_last_telegram_progression():
+    data, base = load('last-telegram')
+    assert len(data['roles']) == 6 and data['minutes'] == 90
+    candidates = {r['id'] for r in data['roles']}
+    evidence = {e['id']: set(e['possible_culprits']) for e in data['evidence']}
+    sizes = []
+    for round_ in data['rounds']:
+        for eid in round_['evidence']:
+            candidates &= evidence[eid]
+        sizes.append(len(candidates))
+    assert sizes == [4, 2, 1]
+    assert candidates == {'R-02'}
+    for omitted in evidence:
+        remaining = {r['id'] for r in data['roles']}
+        for eid, possible in evidence.items():
+            if eid != omitted:
+                remaining &= possible
+        assert len(remaining) > 1
+
+def test_gm_guide_visibility(tmp_path):
+    data, base = load('last-telegram')
+    invalid = copy.deepcopy(data)
+    invalid['gm_guide'] = invalid['opening']
+    with pytest.raises(ValueError, match='visibility'):
+        validate(invalid, base)
+    invalid['gm_guide'] = 'absent.md'
+    with pytest.raises(ValueError, match='Invalid Markdown'):
+        validate(invalid, base)
+    out = release('last-telegram', tmp_path/'out')
+    with zipfile.ZipFile(out/'last-telegram-shared.zip') as z:
+        assert z.namelist() == ['player.pdf']
+    with zipfile.ZipFile(out/'last-telegram-gm.zip') as z:
+        expected = {'solution.pdf', 'guide.pdf'}
+        expected |= {f"dossier-{r['id']}.pdf" for r in data['roles']}
+        expected |= {f"evidence-{e['id']}.pdf" for e in data['evidence']}
+        assert set(z.namelist()) == expected
+        assert all(z.read(n).startswith(b'%PDF') for n in z.namelist())
+
+def test_augmentation_reference_migration(tmp_path):
+    import shutil
+    data, base = load('last-telegram')
+    variant = tmp_path/'last-telegram'
+    shutil.copytree(base, variant)
+    # Structural test only: real adaptation also requires rewriting narrative.
+    (variant/'roles/new.md').write_text('Synthetic test role', encoding='utf-8')
+    data['roles'].append({'id': 'R-07', 'name': 'Test guest', 'dossier': 'roles/new.md'})
+    for e in data['evidence'][:2]:
+        e['possible_culprits'].append('R-07')
+    assert validate(data, variant) == {'R-02'}
+    data['evidence'][2]['possible_culprits'].append('R-07')
+    with pytest.raises(ValueError, match='not unique'):
+        validate(data, variant)
+    data['evidence'][2]['possible_culprits'].remove('R-07')
+    data['roles'] = [r for r in data['roles'] if r['id'] != 'R-03']
+    with pytest.raises(ValueError, match='Unknown candidate'):
+        validate(data, variant)
+    for e in data['evidence']:
+        e['possible_culprits'] = [r for r in e['possible_culprits'] if r != 'R-03']
+    assert validate(data, variant) == {'R-02'}
