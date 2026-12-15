@@ -9,7 +9,9 @@
 - [ ] Owner reviews every source file, generated artifact, metadata and Git history for private material and third-party rights.
 - [ ] Owner approves licensing. Proposed split: MIT for code and CC BY 4.0 for original narrative/design; separate asset/font rights. Not in force until owner approval and correct notices are added. Check name and trademark risks independently; do not imply affiliation with existing mystery game brands.
 - [ ] Complete physical print proof and human spoiler/logic test. Approve public disclosure of community GM sources; anyone can read them.
-- [ ] Create a fresh private GitHub repository named `operation-rudolph-public` (not a fork); import only reviewed files. Review Actions output. Switch visibility only after owner authorizes.
+- [x] A fresh, public Community Edition repository exists at `dschutterop/operation_rudolph`.
+- [ ] Verify CI on GitHub and protect `main` after the first successful run.
+- [ ] Review the existing public commit history and author metadata. Public visibility does not imply completion of the rights or privacy review.
 - [ ] Tag `v0.1.0-alpha` or a later approved release. Attach shared player ZIP and separately labeled GM ZIP to release. Do not link the GM ZIP in player-facing invitations. Mark GM download as containing solutions.
 
 Local initialization (after review):
@@ -18,4 +20,4 @@ git init -b main
 git add .
 git commit -m "Initialize Community Edition alpha"
 ```
-No remote has been created or pushed by this package.
+The original alpha package did not create a remote; the owner subsequently created and populated the public repository.

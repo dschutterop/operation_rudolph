@@ -1,6 +1,6 @@
 # Operation Rudolph — Community Edition
 
-**Version 0.1.0-alpha · development preview · publication pending owner approval**
+**Version 0.1.1-alpha · public development preview · redistribution license pending**
 
 An AI-augmentable, offline-first mystery dinner framework. A game master hosts a physical investigation; players use printed roles, evidence and accusation forms. AI is useful at authoring time, never required at play time.
 
@@ -24,4 +24,4 @@ On systems without make use `python scripts/rudolph.py validate`, `python -m pyt
 
 Default scenario: `winter-reception`. Set `SCENARIO=other-slug` for make or pass `--scenario other-slug` to the script. Build artifacts live under `dist/`; they are not source-of-truth. The shared player PDF is spoiler-limited; individual dossiers and staged evidence are distributed only by the GM. A public source repository is inherently readable: player secrecy is procedural, not access control.
 
-No license has been granted by this draft. See [LICENSE.md](LICENSE.md) before publication or redistribution.
+No license has been granted by this draft. See [LICENSE.md](LICENSE.md) before redistribution. Public visibility is not an open-source license.
