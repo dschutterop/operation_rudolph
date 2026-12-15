@@ -1,0 +1,1 @@
+A signed reception log establishes that Ada Vale and Clara Finch remained at their assigned stations throughout the entire incident window. Their stations were too far from the cabinet to reach it. Basil Reed and Edmund Snow were the only guests free to leave their stations during that window.

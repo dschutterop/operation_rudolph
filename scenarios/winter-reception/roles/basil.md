@@ -1,0 +1,1 @@
+You were concerned the toast might start early. In private: you moved the bell to a sideboard drawer and forgot to return it. You may withhold this fact until the finale, but do not contradict released evidence or fabricate records.

@@ -1,0 +1,3 @@
+# Host quickstart
+
+The Winter Reception is a 4-player + GM miniature example, around 20–30 minutes (estimate; not playtested). Read the GM PDF privately. Print the shared pack once per table; print each individual dossier only for its intended player. Hold the evidence pages until the indicated round. Do not give the complete GM bundle or repository to players. Read the opening, distribute dossiers privately, reveal each round's evidence, allow discussion, ask each player to state their conclusion, then use the GM solution. The example uses a missing bell rather than a murder; it demonstrates mechanics and is not the final dinner scenario.

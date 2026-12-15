@@ -1,0 +1,1 @@
+The cabinet key register lists Ada Vale, Basil Reed and Clara Finch as the only authorized guests. Edmund Snow had no access. No key was transferred. The cabinet was locked before the incident and was not forced.

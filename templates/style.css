@@ -1,0 +1,11 @@
+@page {size:A4; margin:19mm; @bottom-right {content:counter(page);font:10pt serif;}}
+body {font:13pt/1.5 Georgia, 'DejaVu Serif', serif;color:#202522;}
+header {border-top:3pt double #46594d;border-bottom:1pt solid #46594d;padding:8pt 0 10pt;margin-bottom:24pt;}
+.eyebrow {font:9pt sans-serif;letter-spacing:1.6pt;}
+.classification {font:bold 11pt sans-serif;margin-top:8pt;}
+.title {font:12pt sans-serif;letter-spacing:1pt;text-transform:uppercase;}
+h1 {font-size:30pt;line-height:1.1;margin:7pt 0 24pt;color:#344b3d;}
+h2 {font-size:17pt;margin-top:25pt;border-bottom:1pt solid #aaa;}
+p {white-space:pre-line;orphans:3;widows:3;}
+.lines {height:95pt;border-bottom:1pt solid #888;background:repeating-linear-gradient(white 0,white 22pt,#aaa 23pt,white 24pt);}
+footer {margin-top:32pt;font:9pt sans-serif;letter-spacing:1pt;border-top:1pt solid #aaa;padding-top:8pt;}

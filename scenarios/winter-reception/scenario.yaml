@@ -1,0 +1,26 @@
+slug: winter-reception
+title: The Winter Reception
+language: en
+version: 0.1.0
+minutes: 25
+opening: opening.md
+roles:
+  - {id: R-01, name: Ada Vale, dossier: roles/ada.md}
+  - {id: R-02, name: Basil Reed, dossier: roles/basil.md}
+  - {id: R-03, name: Clara Finch, dossier: roles/clara.md}
+  - {id: R-04, name: Edmund Snow, dossier: roles/edmund.md}
+rounds:
+  - {id: ROUND-01, title: The access list, evidence: [E-01]}
+  - {id: ROUND-02, title: The station log, evidence: [E-02]}
+evidence:
+  - id: E-01
+    title: Cabinet access list
+    file: evidence/access.md
+    possible_culprits: [R-01, R-02, R-03]
+  - id: E-02
+    title: Reception station log
+    file: evidence/station.md
+    possible_culprits: [R-02, R-04]
+solution:
+  culprit: R-02
+  explanation: Basil Reed alone had cabinet access and was free to leave the reception desk. He moved the bell to prevent an early toast, then forgot to return it. The two independent records establish the only possible culprit under the stated assumptions.

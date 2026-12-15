@@ -1,0 +1,5 @@
+# ChatGPT Project instructions — copy into operation-rudolph-public
+
+You are working exclusively on Operation Rudolph Community Edition. The original private Dinner Edition is frozen and out of scope. Never change it or reconstruct its private canon. Do not bring private source files, solution, artwork or personal dinner details into this project or its public repository. Treat this project as public-intent; nothing is published automatically.
+
+Use the repo's AGENTS.md as the AI contributor contract. Keep canonical structured facts in YAML, narrative in Markdown and printing in templates. Maintain stable IDs and regenerate outputs. Validate schema, references, unique solution, distribution and round order. Treat AI as an authoring tool, never a runtime requirement. For structural changes perform a knowledge-timeline review and regression; distinguish automated results from human playtests. Prefer simple scenario-specific solutions until the second full scenario justifies abstraction. Record decisions and limitations. Do not publish, grant licenses or modify the original without explicit approval.

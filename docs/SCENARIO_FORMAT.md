@@ -1,0 +1,5 @@
+# Scenario format
+
+`scenario.yaml` defines metadata, roles, rounds, evidence, candidate sets and the canonical solution. Markdown files contain the opening, private dossiers and evidence. `schemas/scenario.schema.json` validates fields; script validation checks unique IDs, references, file boundaries and that the intersection of evidence candidate sets yields precisely the declared culprit. The GM solution and candidate sets are never passed to shared or evidence PDF templates. Evidence text is not automatically semantically verified against candidate sets. A human must review that mapping, reasoning fairness, individual knowledge, timing and spoilers. The miniature has one dimension (culprit); location and method dimensions are future features, not supported today.
+
+IDs: roles `R-01` etc., evidence `E-01`, rounds `ROUND-01`. IDs must be unique per collection. A scenario slug is immutable within its directory. For shrinking/expanding, update all references and re-test the solution and pacing. Authoring Markdown is plain text in the alpha renderer (paragraphs preserved, no complex markup). All text must be contained in the scenario directory.

@@ -1,0 +1,27 @@
+# Operation Rudolph — Community Edition
+
+**Version 0.1.0-alpha · development preview · publication pending owner approval**
+
+An AI-augmentable, offline-first mystery dinner framework. A game master hosts a physical investigation; players use printed roles, evidence and accusation forms. AI is useful at authoring time, never required at play time.
+
+This is a clean-room community development branch inspired by the mechanics of the private Dinner Edition, not a Git fork of its source history. The private plot, identities of guests, original assets and solution are deliberately absent. The Winter Reception example is independently authored and not a migrated version of the original story.
+
+## Start here
+
+- Hosts: [QUICKSTART.md](QUICKSTART.md)
+- AI editors: [AGENTS.md](AGENTS.md), then [ai/START_HERE.md](ai/START_HERE.md)
+- Contributors: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Maintainers: [docs/PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md), [docs/PUBLICATION.md](docs/PUBLICATION.md)
+
+```sh
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+python -m pip install -r requirements.txt
+make validate test build release
+```
+
+On systems without make use `python scripts/rudolph.py validate`, `python -m pytest -q`, `python scripts/rudolph.py build`, `python scripts/rudolph.py release`.
+
+Default scenario: `winter-reception`. Set `SCENARIO=other-slug` for make or pass `--scenario other-slug` to the script. Build artifacts live under `dist/`; they are not source-of-truth. The shared player PDF is spoiler-limited; individual dossiers and staged evidence are distributed only by the GM. A public source repository is inherently readable: player secrecy is procedural, not access control.
+
+No license has been granted by this draft. See [LICENSE.md](LICENSE.md) before publication or redistribution.
