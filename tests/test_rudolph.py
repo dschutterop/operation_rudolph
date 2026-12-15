@@ -35,3 +35,21 @@ def test_release_distribution(tmp_path):
     with zipfile.ZipFile(out/'winter-reception-gm.zip') as z:
         assert set(z.namelist())=={'solution.pdf','dossier-R-01.pdf','dossier-R-02.pdf','dossier-R-03.pdf','dossier-R-04.pdf','evidence-E-01.pdf','evidence-E-02.pdf'}
         assert all(z.read(n).startswith(b'%PDF') for n in z.namelist())
+
+
+SCENARIO_ROOT = Path(__file__).resolve().parents[1] / 'scenarios'
+SCENARIO_SLUGS = sorted(p.parent.name for p in SCENARIO_ROOT.glob('*/scenario.yaml'))
+
+def test_at_least_one_scenario():
+    assert SCENARIO_SLUGS
+
+@pytest.mark.parametrize('slug', SCENARIO_SLUGS)
+def test_discovered_scenario(slug):
+    data, base = load(slug)
+    assert validate(data, base) == {data['solution']['culprit']}
+
+def test_missing_narrative(scenario):
+    data, base = scenario
+    data['opening'] = 'nonexistent-opening.md'
+    with pytest.raises(ValueError, match='Invalid Markdown reference'):
+        validate(data, base)
